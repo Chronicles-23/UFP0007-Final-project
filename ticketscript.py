@@ -3,7 +3,7 @@ class Ticket:
         self.name = name
         self.base_price = base_price
 
-    def get_name(self):
+    def get__name(self):
         return self.name    
 
     def price(self):
@@ -12,5 +12,5 @@ class Ticket:
 
 concert = Ticket("Concert", 200)
 museum = Ticket("Museum", 150)
-print(concert.name, concert.price())
-print(museum.name, museum.price())
+print(concert.get__name(), concert.price())
+print(museum.get__name(), museum.price())
