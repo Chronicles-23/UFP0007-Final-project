@@ -1,5 +1,6 @@
-Laptop
-Mouse
-Keyboard
-Projector
-HDMI Cable
+Equipment_name,amount,amount_available
+Laptop,30, 30
+Mouse,30, 30
+Keyboard,30, 30
+Projector,10, 10
+HDMI Cable,10, 10

@@ -3,11 +3,14 @@
 # This is my third commit for testing.
 
 #This is the parent code
+from pyclbr import Class
+
+
 class Equipment:
     def __init__(self, name, amount):
         self.name = name
         self.amount_borrowed = amount
-        self.new_amount = amount
+        self.amount_available = amount
 
     def display_info(self):
         print(f"Name of item: {self.name}")
@@ -19,21 +22,21 @@ class Equipment:
 
     def lend_items(self, count: int = 1) -> None:
         if count <= 0:
-            raise ValueError("Items lent must be at least 1.")
-        if count > self.available_amount:
+            raise ValueError("You must lend at least 1 item.")
+        if count > self.amount_available:
             raise ValueError(
-                f"Only {self.available_amount} of {self.name} available to lend."
+                f"Only {self.amount_available} of {self.name} available to lend."
             )
-        self.available_amount -= count
+        self.amount_available -= count
 
     def return_items(self, count: int = 1) -> None:
         if count <= 0:
-            raise ValueError("Items returned must be at least 1.")
-        if self.available_amount + count > self.total_amount:
+            raise ValueError("You must return at least 1 item.")
+        if self.amount_available + count > self.amount_borrowed:
             raise ValueError(
-                f"Cannot return {count}; exceeds total stock of {self.total_amount}."
+                f"Cannot return {count}, because it exceeds the total amount of {self.amount_borrowed}."
             )
-        self.available_amount += count
+        self.amount_available += count
 class LabEquipment(Equipment):
     def __init__(self, name, amount, lab_name):
         super().__init__(name, amount)
@@ -44,17 +47,17 @@ class LabEquipment(Equipment):
 
 class Laptop(Equipment):
     def loan_days(self) -> int:
-        return 7
+        return 30
 class Mouse(Equipment):
     def loan_days(self) -> int:
-        return 7
+        return 30
 class Keyboard(Equipment):
     def loan_days(self) -> int:
-        return 7
+        return 30
 class Projector(Equipment):
     def loan_days(self) -> int:
-        return 7
-Class HDMI_Cable(Equipment):
+        return 30
+class HDMI_Cable(Equipment):
     def loan_days(self) -> int:
-        return 7
+        return 30
 #input and output
