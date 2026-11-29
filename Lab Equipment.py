@@ -2,10 +2,8 @@
 # I have chosen option B for my final project.
 # This is my third commit for testing.
 
-#This is the parent code
 from pyclbr import Class
-
-
+#This is the parent code and this is more about the user interface
 class Equipment:
     def __init__(self, name, amount):
         self.name = name
@@ -18,7 +16,7 @@ class Equipment:
 
     def update_amount(self, new_amount):
         self.amount_borrowed = new_amount
-        print(f"Amount of {self.name} available is {self.amount_borrowed}")
+        print(f"Amount of {self.name} available is {self.amount_borrowed}")#new amount of items borrowed
 
     def lend_items(self, count: int = 1) -> None:
         if count <= 0:
@@ -27,7 +25,7 @@ class Equipment:
             raise ValueError(
                 f"Only {self.amount_available} of {self.name} available to lend."
             )
-        self.amount_available -= count
+        self.amount_available -= count #subtraction
 
     def return_items(self, count: int = 1) -> None:
         if count <= 0:
@@ -36,7 +34,9 @@ class Equipment:
             raise ValueError(
                 f"Cannot return {count}, because it exceeds the total amount of {self.amount_borrowed}."
             )
-        self.amount_available += count
+        self.amount_available += count #addition
+
+#This is the child code and about all the lab equipment
 class LabEquipment(Equipment):
     def __init__(self, name, amount, lab_name):
         super().__init__(name, amount)
@@ -60,4 +60,21 @@ class Projector(Equipment):
 class HDMI_Cable(Equipment):
     def loan_days(self) -> int:
         return 30
+    
+#This is child code and its about the loaners details
+class Loaner:
+    def __init__(self, name, student_id, date_borrowed, date_returned):
+        self.name = name
+        self.student_id = student_id
+        self.date_borrowed = date_borrowed
+        self.date_returned = date_returned
+        self.equipment_borrowed = []
+
+    def display_loaner_info(self):
+        print(f"Loaner Name: {self.name}")
+        print(f"Student ID: {self.student_id}")
+        print(f"Date Borrowed: {self.date_borrowed}")
+        print(f"Date Returned: {self.date_returned}")       
+        
+
 #input and output
