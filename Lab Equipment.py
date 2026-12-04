@@ -3,6 +3,8 @@
 # This is my third commit for testing.
 
 from pyclbr import Class
+
+import main
 #This is the parent code and this is more about the user interface
 class Equipment:
     def __init__(self, name, amount):
@@ -75,6 +77,32 @@ class Loaner:
         print(f"Student ID: {self.student_id}")
         print(f"Date Borrowed: {self.date_borrowed}")
         print(f"Date Returned: {self.date_returned}")       
-        
-
 #input and output
+
+main() :
+
+    while True:
+        print("\n MDX Lab Equipment Loan System ")
+        print("1. View Equipment")
+        print("2. Lend Equipment")
+        print("3. Return Equipment")
+        print("4. Check Overdue Loans")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ").strip()
+
+        if choice == "1":
+            view_equipment(equipment_list)
+        elif choice == "2":
+            lend_equipment(equipment_list, loans)
+        elif choice == "3":
+            return_equipment(equipment_list, loans)
+        elif choice == "4":
+            check_overdue_loans(loans)
+        elif choice == "5":
+            print("Saving and exiting. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 5.")
+
+ 
