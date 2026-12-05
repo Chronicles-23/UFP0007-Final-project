@@ -1,14 +1,13 @@
 # This is my final project
 # I have chosen option B for my final project.
-# This is my third commit for testing.
 
-from pyclbr import Class
-
-import main
+import csv
+equipment_file = "equipment.csv"
+loaner_file = "Loaner_Details.csv"
 #This is the parent code and this is more about the user interface
 class Equipment:
     def __init__(self, name, amount):
-        self.name = name
+        self.name = name             #These are my attributes
         self.amount_borrowed = amount
         self.amount_available = amount
 
@@ -17,7 +16,7 @@ class Equipment:
         print(f"Amount of items borrowed: {self.amount_borrowed}")
 
     def update_amount(self, new_amount):
-        self.amount_borrowed = new_amount
+        self.amount_borrowed = new_amount #These are my attributes
         print(f"Amount of {self.name} available is {self.amount_borrowed}")#new amount of items borrowed
 
     def lend_items(self, count: int = 1) -> None:
@@ -40,12 +39,8 @@ class Equipment:
 
 #This is the child code and about all the lab equipment
 class LabEquipment(Equipment):
-    def __init__(self, name, amount, lab_name):
+    def __init__(self, name, amount):
         super().__init__(name, amount)
-        self.lab_name = lab_name
-
-    def display_lab_info(self):
-        print(f"Lab Name: {self.lab_name}")
 
 class Laptop(Equipment):
     def loan_days(self) -> int:
@@ -66,21 +61,23 @@ class HDMI_Cable(Equipment):
 #This is child code and its about the loaners details
 class Loaner:
     def __init__(self, name, student_id, date_borrowed, date_returned):
-        self.name = name
+        self.name = name                                               #These are my attributes
         self.student_id = student_id
         self.date_borrowed = date_borrowed
         self.date_returned = date_returned
         self.equipment_borrowed = []
+        self.overdue_equipment = []
 
     def display_loaner_info(self):
         print(f"Loaner Name: {self.name}")
         print(f"Student ID: {self.student_id}")
         print(f"Date Borrowed: {self.date_borrowed}")
-        print(f"Date Returned: {self.date_returned}")       
+        print(f"Date Returned: {self.date_returned}") 
+        #print(f"Over")      
 #input and output
 
-main() :
-
+def main():
+    
     while True:
         print("\n MDX Lab Equipment Loan System ")
         print("1. View Equipment")
@@ -89,16 +86,16 @@ main() :
         print("4. Check Overdue Loans")
         print("5. Exit")
 
-        choice = input("Enter your choice (1-5): ").strip()
+        choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
-            view_equipment(equipment_list)
+            LabEquipment(Equipment)
         elif choice == "2":
-            lend_equipment(equipment_list, loans)
+            LabEquipment(Equipment).display_loaner_info()
         elif choice == "3":
-            return_equipment(equipment_list, loans)
+            Loaner(Loaner).display_loaner_info()
         elif choice == "4":
-            check_overdue_loans(loans)
+            Loaner(Loaner).display_loaner_info()
         elif choice == "5":
             print("Saving and exiting. Goodbye!")
             break
