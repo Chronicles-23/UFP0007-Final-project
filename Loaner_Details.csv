@@ -1,1 +1,4 @@
-Loaner_name, Student_ID, Equipment_name, Date_borrowed, Date_returned
+Loaner_name,Student_ID,Equipment_name,Date_borrowed,Date_returned
+Student1,M012345,Laptop,29-11-2026,29-12-2026
+Student2,M012346,Mouse,30-11-2026,30-12-2026
+
